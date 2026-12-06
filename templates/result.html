@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Result - Image Describer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Result</h1>
+
+    {% if result %}
+      <dl>
+        <dt>Description</dt>
+        <dd>{{ result.output.description }}</dd>
+        <dt>Color</dt>
+        <dd>
+          <span class="swatch" style="background: {{ result.output.color.value }}"></span>
+          {{ result.output.color.value }}
+        </dd>
+        <dt>Model</dt>
+        <dd>{{ result.model }}</dd>
+      </dl>
+
+      <p class="usage"><em>
+        {% if result.input_tokens is not none and result.output_tokens is not none %}
+          Used {{ "{:,}".format(result.input_tokens) }} input + {{ "{:,}".format(result.output_tokens) }} output tokens
+          {%- if result.cost_usd is not none %}, about ${{ "%.5f"|format(result.cost_usd) }}
+          {%- else %} (cost unknown for {{ result.model }})
+          {%- endif %}.
+        {% else %}
+          Token usage was not reported.
+        {% endif %}
+      </em></p>
+    {% else %}
+      <p class="error">No result to show.</p>
+    {% endif %}
+
+    <a class="button" href="{{ url_for('index') }}">Analyze another</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.card {
+  width: min(28rem, 92vw);
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+h1 { margin-top: 0; }
+.hint { color: #6b7280; }
+
+form { display: grid; gap: 0.5rem; }
+label { font-weight: 600; margin-top: 0.5rem; }
+
+input, select {
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button, .button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: #1d4ed8; }
+
+button:disabled { background: #93c5fd; cursor: progress; }
+
+.spinner {
+  display: none;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.5rem;
+  vertical-align: -0.1em;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+button.loading .spinner { display: inline-block; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}
+
+.error {
+  padding: 0.6rem 0.8rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 6px;
+}
+
+.usage { margin-top: 1rem; color: #6b7280; font-size: 0.9rem; }
+
+dt { font-weight: 600; margin-top: 0.75rem; }
+dd { margin: 0.25rem 0 0; }
+
+.swatch {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border: 1px solid #d1d5db;
+  border-radius: 50%;
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Describer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Image Describer</h1>
+    <p class="hint">Upload a PNG or JPEG and get back what it is and its color.</p>
+
+    {% if error %}
+      <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form id="analyze-form" action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+      <label for="image">Image</label>
+      <input type="file" id="image" name="image" accept="image/png,image/jpeg" required>
+
+      <label for="provider">Model</label>
+      <select id="provider" name="provider">
+        {% for value, label in providers.items() %}
+          <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" id="submit-btn">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-label">Analyze</span>
+      </button>
+      <p id="status" class="hint" role="status" hidden>Analyzing image, this can take a few seconds...</p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("analyze-form");
+    const button = document.getElementById("submit-btn");
+    const label = button.querySelector(".btn-label");
+    const status = document.getElementById("status");
+
+    function setLoading(loading) {
+      button.disabled = loading;
+      button.classList.toggle("loading", loading);
+      label.textContent = loading ? "Analyzing..." : "Analyze";
+      status.hidden = !loading;
+    }
+
+    // Runs only after the browser's own validation (e.g. "required") passes.
+    form.addEventListener("submit", () => setLoading(true));
+
+    // If the user comes back with the Back button, the page may be restored
+    // from cache with the button still disabled.
+    window.addEventListener("pageshow", () => setLoading(false));
+  </script>
+</body>
+</html>
